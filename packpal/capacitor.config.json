@@ -1,0 +1,10 @@
+{
+  "appId": "com.packpal.app",
+  "appName": "PackPal",
+  "webDir": "www",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  }
+}
