@@ -1,0 +1,41 @@
+name: Deploy web preview (GitHub Pages)
+
+# Optional. Publishes the same app as a website so you can preview changes in a browser.
+# One-time setup: repo Settings > Pages > Source: "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Copy logo font
+        run: |
+          mkdir -p www/fonts
+          cp node_modules/@fontsource/lobster/files/lobster-latin-400-normal.woff2 www/fonts/ \
+            || echo "Lobster font not copied - using fallback"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: deployment
+        uses: actions/deploy-pages@v4
