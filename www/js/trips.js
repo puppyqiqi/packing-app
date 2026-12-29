@@ -28,7 +28,7 @@ window.PackPal = window.PackPal || {};
     C().categories.forEach(function (cat) {
       if (!matches(cat.when, trip)) return;
       var items = cat.items.filter(function (it) { return matches(it.when, trip); })
-        .map(function (it) { return { id: it.id, name: it.name, packed: false }; });
+        .map(function (it, idx) { return { id: it.id, name: it.name, packed: false, hidden: false, order: idx }; });
       if (items.length) trip.categories.push({ id: cat.id, name: cat.name, items: items });
     });
     return trip;
@@ -37,7 +37,7 @@ window.PackPal = window.PackPal || {};
   function stats(trip) {
     var total = 0, packed = 0;
     trip.categories.forEach(function (c) {
-      c.items.forEach(function (i) { total++; if (i.packed) packed++; });
+      c.items.forEach(function (i) { if (i.hidden) return; total++; if (i.packed) packed++; });
     });
     return { total: total, packed: packed, pct: total ? Math.round(packed / total * 100) : 0 };
   }

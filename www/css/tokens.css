@@ -1,8 +1,8 @@
 /*
  * PackPal design tokens
  * ---------------------------------------------------------------
- * Change colors, fonts, sizes and corner radii here.
- * Everything in app.css reads from these variables.
+ * Matches the PackPal Style Guide. Change colors, fonts, sizes and
+ * corner radii here; everything in app.css reads from these variables.
  * Light theme = :root. Dark theme = [data-theme="dark"] (below).
  */
 
@@ -22,69 +22,51 @@
   --font-body: 'Inter', Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-logo: 'Lobster', 'Brush Script MT', cursive;
 
-  /* ----- Type sizes ----- */
-  --fs-body: 16px;
-  --fs-small: 14px;
-  --fs-h1: 22px;          /* "Your packing companion", "My trips" */
-  --fs-step-title: 22px;  /* "Tell us about your trip" */
-  --fs-step-sub: 19px;
-  --fs-question: 16px;
-  --fs-logo: 32px;
+  /* ----- Type scale (size / line height) ----- */
+  --fs-wordmark: 32px;   /* 32 / 36  Lobster */
+  --fs-title: 22px;      /* 22 / 28  Bold */
+  --fs-subtitle: 18px;   /* 18 / 24  Regular */
+  --fs-step: 18px;       /* 18 / 24  SemiBold */
+  --fs-body: 16px;       /* 16 / 24  Regular */
+  --fs-button: 16px;     /* 16 / 20  Medium */
+  --fs-caption: 14px;    /* 14 / 20  Regular */
+  --fs-overline: 12px;   /* 12 / 16  SemiBold, uppercase */
 
   /* ----- Shape & spacing ----- */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --page-pad: 16px;
+  --row-h: 52px;         /* checklist row; the Hide panel matches it */
+  --hide-w: 88px;        /* width of the revealed Hide button */
 
-  /* ----- Page surfaces ----- */
-  --bg: #f5f5f5;               /* page background */
-  --surface: #ffffff;          /* cards, step panel */
-  --surface-cream: #fffaE6;    /* hero card + tip banners */
-  --text: #1c1c1c;
-  --text-muted: #6f6f6f;
-  --border: #d9d9d9;
-  --shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  /* ----- Colors: light mode ----- */
+  --color-brand-primary: #176B68;
+  --color-interactive-primary: #176B68;
+  --color-background: #F7F9F6;
+  --color-card-surface: #FFFFFF;
+  --color-primary-text: #1D302C;
+  --color-secondary-text: #52665F;
+  --color-subtle-border: #DFE8E1;
+  --color-sage-accent: #A9C8B6;
+  --color-sage-accent-strong: #467D65;
+  --color-selected-background: #E7F1EA;
+  --color-teal-highlight-background: #E2F2EF;
+  --color-disabled-background: #E9EEEA;
+  --color-disabled-text: #5F6D66;
+  --color-error-destructive: #B3261E;
 
-  /* ----- Brand ----- */
-  --accent: #0b4db0;           /* buttons, "Pal", percentages */
-  --accent-text: #0b4db0;
-  --on-accent: #ffffff;
-  --btn-border: #1b2a4a;
-  --logo-pack: #0a0a0a;
-  --logo-pal: #0b4db0;
+  /* Supporting colors (derived) */
+  --color-text-on-interactive-brand: #FFFFFF;
+  --color-text-on-error: #FFFFFF;
+  --color-text-on-sage-strong: #FFFFFF;
+  --color-progress-track: #E2F2EF;
+  --color-swipe-armed-background: #C7E5DF;
+  --color-inverse-surface: #1D302C;
+  --color-inverse-text: #F7F9F6;
+  --color-inverse-action: #77C9BE;
 
-  /* ----- Progress ----- */
-  --ring-track: #dde3fa;
-  --ring-fill: #3a5be0;
-  --bar-track: #e4e4e4;
-  --bar-fill: #0b4db0;
-  --step-bar-fill: #0a84ff;
-
-  /* ----- Controls ----- */
-  --badge-bg: #ffe8a3;
-  --field-bg: #ffffff;
-  --field-muted-bg: #f4f4f4;
-  --field-border: #d9d9d9;
-  --placeholder: #a3a3a3;
-  --radio-border: #777777;
-  --check-border: #777777;
-  --error: #b3261e;
-
-  /* ----- Accordion ----- */
-  --acc-bg: #d9d9d9;
-  --acc-open-bg: #ffffff;
-  --acc-open-border: #d9d9d9;
-
-  /* ----- Banner ----- */
-  --banner-border: #a9a9a0;
-
-  /* ----- Theme toggle ----- */
-  --toggle-bg: #ffffff;
-  --toggle-border: #dcdcdc;
-  --toggle-active-bg: #111111;
-  --toggle-active-fg: #ffffff;
-  --toggle-inactive: #8a8a8a;
+  --shadow: 0 1px 3px rgba(29, 48, 44, .12);
 
   /* ----- Safe areas (Capacitor injects --safe-area-inset-*) ----- */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
@@ -94,45 +76,29 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #121316;
-  --surface: #1c1e23;
-  --surface-cream: #2a2617;
-  --text: #f1f1f1;
-  --text-muted: #a4a7ad;
-  --border: #373a41;
-  --shadow: 0 2px 6px rgba(0, 0, 0, .5);
+  --color-brand-primary: #176B68;
+  --color-interactive-primary: #77C9BE;
+  --color-background: #101A1B;
+  --color-card-surface: #1D2B2B;
+  --color-primary-text: #EDF5F0;
+  --color-secondary-text: #B0C4BC;
+  --color-subtle-border: #364A45;
+  --color-sage-accent: #A9C8B6;
+  --color-sage-accent-strong: #A9C8B6;
+  --color-selected-background: #29463C;
+  --color-teal-highlight-background: #214743;
+  --color-disabled-background: #303D39;
+  --color-disabled-text: #9AABA3;
+  --color-error-destructive: #FFB4AB;
 
-  --accent: #2e6bd6;
-  --accent-text: #7ea6f5;
-  --on-accent: #ffffff;
-  --btn-border: #5b86d9;
-  --logo-pack: #ffffff;
-  --logo-pal: #5c92f0;
+  --color-text-on-interactive-brand: #101A1B;
+  --color-text-on-error: #101A1B;
+  --color-text-on-sage-strong: #101A1B;
+  --color-progress-track: #364A45;
+  --color-swipe-armed-background: #2F6A63;
+  --color-inverse-surface: #EDF5F0;
+  --color-inverse-text: #101A1B;
+  --color-inverse-action: #176B68;
 
-  --ring-track: #2a3254;
-  --ring-fill: #6c8cff;
-  --bar-track: #343741;
-  --bar-fill: #5c92f0;
-  --step-bar-fill: #3d95ff;
-
-  --badge-bg: #5a4a14;
-  --field-bg: #1c1e23;
-  --field-muted-bg: #25272d;
-  --field-border: #3d4047;
-  --placeholder: #7d8087;
-  --radio-border: #9a9da3;
-  --check-border: #9a9da3;
-  --error: #ff8a80;
-
-  --acc-bg: #2b2e35;
-  --acc-open-bg: #1c1e23;
-  --acc-open-border: #3d4047;
-
-  --banner-border: #5f5b45;
-
-  --toggle-bg: #1c1e23;
-  --toggle-border: #3d4047;
-  --toggle-active-bg: #f1f1f1;
-  --toggle-active-fg: #111111;
-  --toggle-inactive: #8d9097;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .4);
 }

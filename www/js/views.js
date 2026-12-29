@@ -101,14 +101,14 @@ window.PackPal = window.PackPal || {};
     return stepShell(2,
       '<div class="q"><label class="q-label" for="dest">' + esc(c.destinationQuestion) + '</label>' +
         '<div class="field">' +
-          '<input class="input" id="dest" type="text" autocomplete="off" autocapitalize="words" placeholder="' + esc(c.destinationPlaceholder) + '" value="' + esc(d.query) + '">' +
+          '<input class="input' + (d.errors.dest ? ' has-error' : '') + '" id="dest" type="text" autocomplete="off" autocapitalize="words" placeholder="' + esc(c.destinationPlaceholder) + '" value="' + esc(d.query) + '">' +
           '<ul class="suggestions" id="suggestions" hidden></ul>' +
         '</div>' +
         (d.errors.dest ? '<p class="field-error">' + esc(d.errors.dest) + '</p>' : '') +
       '</div>' +
       '<div class="q"><label class="q-label" for="date">' + esc(c.dateQuestion) + '</label>' +
         '<div class="date-field">' +
-          '<div class="input' + (d.date ? '' : ' empty-val') + '"><span>' + (d.date ? T().fmtDate(d.date) : esc(c.datePlaceholder)) + '</span>' + I('calendar', 22) + '</div>' +
+          '<div class="input' + (d.date ? '' : ' empty-val') + (d.errors.date ? ' has-error' : '') + '"><span>' + (d.date ? T().fmtDate(d.date) : esc(c.datePlaceholder)) + '</span>' + I('calendar', 22) + '</div>' +
           '<input id="date" type="date" min="' + T().todayStr() + '" value="' + esc(d.date) + '" aria-label="' + esc(c.dateQuestion) + '">' +
         '</div>' +
         (d.errors.date ? '<p class="field-error">' + esc(d.errors.date) + '</p>' : '') +
@@ -135,16 +135,7 @@ window.PackPal = window.PackPal || {};
       tip + '</section>';
   }
 
-  function itemRow(catId, it) {
-    return '<li class="item-row"><label class="item">' +
-      '<input type="checkbox" data-cat="' + esc(catId) + '" data-item="' + esc(it.id) + '"' + (it.packed ? ' checked' : '') + '>' +
-      '<span class="box">' + I('check', 16) + '</span><span class="name">' + esc(it.name) + '</span></label>' +
-      (it.custom ? '<button class="item-remove" data-action="remove-item" data-cat="' + esc(catId) + '" data-item="' + esc(it.id) + '" aria-label="Remove ' + esc(it.name) + '">' + I('close', 18) + '</button>' : '') +
-    '</li>';
-  }
-
-  function itemList(cat) { return cat.items.map(function (it) { return itemRow(cat.id, it); }).join(''); }
-
+  /* Rows are built as DOM nodes in app.js (so they can animate). This only makes the empty shell. */
   function trip(S) {
     var c = copy(), t = S.trips.find(function (x) { return x.id === S.tripId; });
     if (!t) return home(S);
@@ -163,7 +154,11 @@ window.PackPal = window.PackPal || {};
         '<button class="acc-header" data-action="toggle-cat" data-cat="' + esc(cat.id) + '" aria-expanded="' + isOpen + '">' +
           '<span>' + esc(cat.name) + '</span><span class="chev">' + I('down', 22) + '</span></button>' +
         '<div class="acc-panel"' + (isOpen ? '' : ' hidden') + '>' +
-          '<ul class="items">' + itemList(cat) + '</ul>' +
+          '<ul class="items" data-cat="' + esc(cat.id) + '"></ul>' +
+          '<div class="hidden-group" hidden>' +
+            '<button type="button" class="hidden-toggle" data-action="hidden-toggle" data-cat="' + esc(cat.id) + '" aria-expanded="false">' +
+              I('eyeoff', 18) + '<span class="hlabel"></span><span class="chev">' + I('down', 18) + '</span></button>' +
+            '<ul class="hidden-list"></ul></div>' +
           '<form class="add-item" data-cat="' + esc(cat.id) + '" autocomplete="off">' +
             '<input type="text" placeholder="' + esc(c.addItemPlaceholder) + '" aria-label="' + esc(c.addItemPlaceholder) + ' to ' + esc(cat.name) + '" enterkeyhint="done">' +
             '<button type="submit" aria-label="Add">' + I('plus', 22) + '</button></form>' +
@@ -182,9 +177,9 @@ window.PackPal = window.PackPal || {};
     var c = copy();
     return '<div class="overlay" id="overlay" data-action="close-dialog"><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title">' +
       '<h2 id="dlg-title">' + esc(c.deleteTitle) + '</h2><p>' + esc(c.deleteBody) + '</p>' +
-      '<div class="actions"><button class="btn btn-secondary" data-action="close-dialog">Cancel</button>' +
+      '<div class="actions"><button class="btn btn-outline" data-action="close-dialog">Cancel</button>' +
       '<button class="btn btn-danger" data-action="confirm-delete">Delete</button></div></div></div>';
   }
 
-  PackPal.views = { home: home, step1: step1, step2: step2, trip: trip, summary: summary, itemList: itemList, dialog: dialog, esc: esc };
+  PackPal.views = { home: home, step1: step1, step2: step2, trip: trip, summary: summary, dialog: dialog, esc: esc };
 })();

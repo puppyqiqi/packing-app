@@ -46,7 +46,16 @@ window.PACKPAL_CONTENT = {
     weatherOffline: 'Weather averages unavailable right now. We\u2019ll try again when you\u2019re online.',
     deleteTrip: 'Delete trip',
     deleteTitle: 'Delete this trip?',
-    deleteBody: 'The packing list will be removed from this phone.'
+    deleteBody: 'The packing list will be removed from this phone.',
+
+    // Swipe to hide, packed items, undo
+    hideLabel: 'Hide',
+    packedLabel: 'Packed',
+    hiddenItems: 'Hidden items',
+    restore: 'Restore',
+    deleteItem: 'Delete',
+    undo: 'Undo',
+    hiddenSnack: 'hidden'   // shown as: \u201CPassport\u201D hidden
   },
 
   /* ---------- Packing list ---------- */

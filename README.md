@@ -33,7 +33,7 @@ toolbar at 375px wide.
 
 | I want to change... | Edit this file |
 |---|---|
-| Colors, dark mode colors, fonts, text sizes, corner radius | `www/css/tokens.css` |
+| Colors (light and dark), fonts, type sizes, corner radius, row height | `www/css/tokens.css` (names match the PackPal Style Guide) |
 | Layout and component styling (cards, accordions, buttons) | `www/css/app.css` |
 | Packing items and categories | `www/data/content.js` -> `categories` |
 | Tips shown on the packing list ("Check your passport validity") | `www/data/content.js` -> `banners` |
@@ -62,12 +62,21 @@ Figma wordmark instead: export it as SVG, save as `www/img/logo.svg`, and in `ww
 
 ---
 
+## 2b. Packing list behaviours
+
+- **Packed items sink.** Checking an item moves it under a "Packed" divider after a short pause (so quick taps don't hit moving rows). Unchecking returns it to its original spot.
+- **Swipe left to hide.** A short swipe reveals an 88 px Hide button; tap it, or swipe all the way across, to hide the item. Long-press a row, or focus it and press the left arrow key, for the same button.
+- **Undo and restore.** Every hide shows a 5-second Undo bar. Hidden items stay in each section's "Hidden items" list, where you can restore them (items you added yourself can also be deleted). Hidden items don't count toward progress.
+- **One-time hint.** The first time you open a section, the first row peeks to show the swipe. It never repeats.
+
+Text for all of this is in `www/data/content.js` -> `copy`.
+
 ## 3. How it works (short version)
 
 ```
 www/
   index.html            page shell
-  css/tokens.css        design tokens (colors, fonts, sizes)
+  css/tokens.css        design tokens (colors, fonts, sizes), same names as the Style Guide
   css/app.css           component styles
   data/content.js       items, tips and text
   js/app.js             navigation and events
@@ -88,6 +97,6 @@ www/
 ## 4. Known MVP limits
 
 - Trips are stored on that one phone only. No sync, no account.
-- Built-in items can be checked but not removed; items you add yourself have an x.
+- A screen reader (TalkBack) can reach Hide through the keyboard-style path, but there is no dedicated TalkBack custom action yet.
 - Destination search needs internet (you can still type a destination by hand).
 - The APK is a debug build: fine for your own phone, not for the Play Store.
